@@ -1,44 +1,800 @@
-
+```html
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="sw" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KIMEMEHD | Official Website</title>
-<style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f5f9;
-  color: #222;
-  text-align: center;
-}
-header {
-  background: #10264b;
-  color: white;
-  padding: 55px 15px;
-}
-header h1 {font-size: 38px;}
-main {padding: 50px 15px;}
-footer {
-  background: #10264b;
-  color: white;
-  padding: 20px;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KimemeHD | Pakua na Sikiliza Muziki Mpya wa Bongo Flava, Singeli & Gospel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#10b981', // Emerald Green
+                            600: '#059669',
+                            gold: '#f59e0b', // Amber Gold
+                        },
+                        dark: {
+                            bg: '#0a0a0f',
+                            card: '#13131c',
+                            surface: '#1c1c28',
+                            border: '#272736'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0f;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272736;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        /* Equalizer Animation */
+        .eq-bar {
+            width: 3px;
+            background-color: #10b981;
+            border-radius: 2px;
+            animation: eq 0.8s ease-in-out infinite alternate;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; height: 12px; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; height: 8px; }
+        @keyframes eq {
+            0% { height: 4px; }
+            100% { height: 16px; }
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
 </head>
-<body>
-<header>
-<h1>KIMEMEHD</h1>
-<p>Welcome to our official website</p>
-</header>
-<main>
-<h2>Karibu KIMEMEHD</h2>
-<p>Hii ni website yetu rasmi.</p>
-<p>Huduma na taarifa zetu zinapatikana hapa.</p>
-</main>
-<footer>
-<p>Copyright © 2026 KIMEMEHD</p>
-</footer>
+<body class="pb-28 md:pb-24">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-dark-bg/95 backdrop-blur-md border-b border-dark-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+                
+                <!-- Logo -->
+                <a href="#" onclick="filterCategory('Zote')" class="flex items-center gap-2.5 flex-shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-gold flex items-center justify-center shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-headphones-simple text-dark-bg text-xl font-bold"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl md:text-2xl font-extrabold tracking-tight text-white leading-none">
+                            Kimeme<span class="text-brand-500">HD</span>
+                        </span>
+                        <span class="text-[10px] text-brand-gold font-semibold tracking-widest uppercase">Bongo & EA Music</span>
+                    </div>
+                </a>
+
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-6">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input 
+                            type="text" 
+                            id="searchInputDesktop"
+                            oninput="handleSearch(this.value)"
+                            placeholder="Tafuta wimbo au msanii..." 
+                            class="w-full bg-dark-surface border border-dark-border rounded-full py-2.5 pl-11 pr-4 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleMobileSearch()" class="md:hidden p-2.5 rounded-full bg-dark-surface text-gray-300 hover:text-white border border-dark-border">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <button onclick="showToast('Tuma wimbo wako kupitia: music@kimemehd.co.tz', 'info')" class="hidden sm:flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-dark-bg font-bold text-sm px-4 py-2.5 rounded-full transition-all shadow-lg shadow-brand-500/20">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Wasilisha Wimbo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Input (Hidden by default) -->
+            <div id="mobileSearchBox" class="hidden md:hidden pb-4">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input 
+                        type="text" 
+                        id="searchInputMobile"
+                        oninput="handleSearch(this.value)"
+                        placeholder="Tafuta wimbo au msanii..." 
+                        class="w-full bg-dark-surface border border-dark-border rounded-full py-2.5 pl-11 pr-4 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-brand-500"
+                    >
+                </div>
+            </div>
+
+            <!-- Navigation Categories -->
+            <nav class="flex items-center gap-2 overflow-x-auto hide-scrollbar py-3 border-t border-dark-border/60" id="categoryNav">
+                <button onclick="filterCategory('Zote')" data-cat="Zote" class="cat-btn active whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold transition-all bg-brand-500 text-dark-bg">
+                    Nyumbani
+                </button>
+                <button onclick="filterCategory('Bongo Flava')" data-cat="Bongo Flava" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all bg-dark-surface text-gray-300 hover:text-white hover:bg-dark-border">
+                    Bongo Flava
+                </button>
+                <button onclick="filterCategory('Singeli')" data-cat="Singeli" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all bg-dark-surface text-gray-300 hover:text-white hover:bg-dark-border">
+                    Singeli
+                </button>
+                <button onclick="filterCategory('Gospel')" data-cat="Gospel" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all bg-dark-surface text-gray-300 hover:text-white hover:bg-dark-border">
+                    Gospel
+                </button>
+                <button onclick="filterCategory('Albums')" data-cat="Albums" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all bg-dark-surface text-gray-300 hover:text-white hover:bg-dark-border">
+                    Albums
+                </button>
+                <button onclick="filterCategory('Wasanii')" data-cat="Wasanii" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all bg-dark-surface text-gray-300 hover:text-white hover:bg-dark-border">
+                    Wasanii
+                </button>
+                <button onclick="showToast('Wasiliana nasi kupitia WhatsApp: +255 700 123 456', 'info')" class="whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all bg-dark-surface text-gray-300 hover:text-white hover:bg-dark-border">
+                    Wasiliana Nasi
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+        
+        <!-- Featured / Trending Hero Section -->
+        <section class="mb-10">
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-dark-card via-dark-surface to-dark-card border border-dark-border p-6 md:p-10 shadow-2xl">
+                <!-- Background Glow -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-brand-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/15 border border-brand-gold/30 text-brand-gold text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-fire animate-pulse"></i>
+                            <span>Inayovuma Zaidi Wiki Hii</span>
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight">
+                            Komasava <span class="text-brand-500">(Remix)</span>
+                        </h1>
+                        <p class="text-gray-300 text-base md:text-lg max-w-xl">
+                            Diamond Platnumz akimshirikisha Jason Derulo & Khalil Harrison. Sikiliza na pakua wimbo huu mkali kwa ubora wa hali ya juu (HD Audio).
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button onclick="playSongById(1)" class="flex items-center gap-2.5 bg-brand-500 hover:bg-brand-600 text-dark-bg font-bold px-6 py-3.5 rounded-full transition-all shadow-lg shadow-brand-500/25 active:scale-95">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Sikiliza Sasa</span>
+                            </button>
+                            <button onclick="downloadSong('Komasava (Remix)', 'Diamond Platnumz')" class="flex items-center gap-2.5 bg-dark-bg hover:bg-dark-border text-white font-semibold px-6 py-3.5 rounded-full border border-dark-border transition-all active:scale-95">
+                                <i class="fa-solid fa-download text-brand-gold"></i>
+                                <span>Pakua MP3 (4.8 MB)</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                        <div class="relative group w-64 h-64 sm:w-72 sm:h-72 rounded-2xl overflow-hidden shadow-2xl border-2 border-dark-border">
+                            <img src="https://placehold.co/600x600/13131c/10b981?text=Diamond+Platnumz+-+Komasava" alt="Diamond Platnumz - Komasava" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <button onclick="playSongById(1)" class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <div class="w-16 h-16 rounded-full bg-brand-500 text-dark-bg flex items-center justify-center text-2xl shadow-xl">
+                                    <i class="fa-solid fa-play ml-1"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Grid: Songs List + Trending Sidebar -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Column: Dynamic Song Grid -->
+            <div class="lg:col-span-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h2 id="sectionTitle" class="text-2xl font-bold text-white flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-brand-500 rounded-full inline-block"></span>
+                            Nyimbo Mpya Zilizopakiwa
+                        </h2>
+                        <p id="resultsCount" class="text-sm text-gray-400 mt-1">Inaonyesha nyimbo zote kali za Afrika Mashariki</p>
+                    </div>
+                </div>
+
+                <!-- Songs Container -->
+                <div id="songsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Dynamic cards inserted by JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="hidden text-center py-16 bg-dark-card rounded-2xl border border-dark-border">
+                    <i class="fa-solid fa-music text-4xl text-gray-600 mb-3"></i>
+                    <h3 class="text-lg font-bold text-white">Hakuna wimbo uliopatikana</h3>
+                    <p class="text-sm text-gray-400 mt-1">Jaribu kutafuta jina lingine la wimbo au msanii.</p>
+                    <button onclick="resetFilters()" class="mt-4 px-5 py-2 bg-brand-500 text-dark-bg font-semibold rounded-full text-sm">
+                        Onyesha Nyimbo Zote
+                    </button>
+                </div>
+
+                <!-- Load More / Pagination -->
+                <div class="mt-8 text-center">
+                    <button id="loadMoreBtn" onclick="loadMoreSongs()" class="inline-flex items-center gap-2 bg-dark-surface hover:bg-dark-border text-white font-semibold px-8 py-3.5 rounded-full border border-dark-border transition-all">
+                        <i class="fa-solid fa-rotate-right text-brand-500"></i>
+                        <span>Pakia Nyimbo Zaidi</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Nyimbo Zinazovuma (Trending Sidebar) -->
+            <aside class="lg:col-span-4 space-y-6">
+                <div class="bg-dark-card rounded-2xl border border-dark-border p-5 sticky top-36">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-brand-gold"></i>
+                            Nyimbo Zinazovuma
+                        </h3>
+                        <span class="text-xs font-semibold text-brand-500 bg-brand-500/10 px-2.5 py-1 rounded-full">Top 5</span>
+                    </div>
+
+                    <div id="trendingList" class="space-y-3">
+                        <!-- Dynamic trending items inserted by JS -->
+                    </div>
+
+                    <!-- Mini Promo Card -->
+                    <div class="mt-6 p-4 rounded-xl bg-gradient-to-br from-brand-500/20 to-dark-surface border border-brand-500/30">
+                        <h4 class="font-bold text-white text-sm mb-1">Jiunge na KimemeHD Telegram</h4>
+                        <p class="text-xs text-gray-300 mb-3">Pata taarifa za nyimbo mpya za Bongo Flava na Singeli punde zinapotoka!</p>
+                        <button onclick="showToast('Unapelekwa kwenye channel ya Telegram ya KimemeHD...', 'success')" class="w-full py-2 bg-brand-500 hover:bg-brand-600 text-dark-bg font-bold text-xs rounded-lg transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-telegram text-sm"></i>
+                            Jiunge Sasa
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-card border-t border-dark-border mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                <!-- Branding -->
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-gold flex items-center justify-center">
+                            <i class="fa-solid fa-headphones-simple text-dark-bg text-sm"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">Kimeme<span class="text-brand-500">HD</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400">Tovuti namba moja ya kupakua na kusikiliza muziki wa Bongo Flava, Singeli, Gospel na Hip Hop ya Afrika Mashariki.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-400">
+                    <a href="#" onclick="filterCategory('Zote')" class="hover:text-brand-500 transition-colors">Nyumbani</a>
+                    <a href="#" onclick="filterCategory('Bongo Flava')" class="hover:text-brand-500 transition-colors">Bongo Flava</a>
+                    <a href="#" onclick="filterCategory('Singeli')" class="hover:text-brand-500 transition-colors">Singeli</a>
+                    <a href="#" onclick="filterCategory('Gospel')" class="hover:text-brand-500 transition-colors">Gospel</a>
+                    <a href="#" onclick="showToast('Wasiliana nasi: info@kimemehd.co.tz', 'info')" class="hover:text-brand-500 transition-colors">Wasiliana Nasi</a>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="flex justify-center md:justify-end gap-3">
+                    <a href="#" onclick="showToast('Instagram: @KimemeHD', 'info')" class="w-10 h-10 rounded-full bg-dark-surface border border-dark-border flex items-center justify-center text-gray-300 hover:text-white hover:border-brand-500 transition-all">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" onclick="showToast('X / Twitter: @KimemeHD', 'info')" class="w-10 h-10 rounded-full bg-dark-surface border border-dark-border flex items-center justify-center text-gray-300 hover:text-white hover:border-brand-500 transition-all">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="#" onclick="showToast('YouTube: KimemeHD Official', 'info')" class="w-10 h-10 rounded-full bg-dark-surface border border-dark-border flex items-center justify-center text-gray-300 hover:text-white hover:border-brand-500 transition-all">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="#" onclick="showToast('TikTok: @KimemeHD', 'info')" class="w-10 h-10 rounded-full bg-dark-surface border border-dark-border flex items-center justify-center text-gray-300 hover:text-white hover:border-brand-500 transition-all">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-dark-border text-center text-xs text-gray-500">
+                © 2026 KimemeHD. Haki zote zimehifadhiwa. Imetengenezwa kwa ajili ya wapenzi wa muziki Tanzania & Afrika Mashariki.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed Bottom Audio Player Bar -->
+    <div id="audioPlayerBar" class="fixed bottom-0 left-0 right-0 z-50 bg-dark-card/95 backdrop-blur-xl border-t border-dark-border px-4 py-3 shadow-2xl transform translate-y-full transition-transform duration-300">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            
+            <!-- Track Info -->
+            <div class="flex items-center gap-3 w-full sm:w-1/3">
+                <img id="playerCover" src="https://placehold.co/100x100/1c1c28/10b981?text=HD" alt="Cover" class="w-12 h-12 rounded-xl object-cover border border-dark-border flex-shrink-0">
+                <div class="min-w-0 flex-1">
+                    <h4 id="playerTitle" class="text-sm font-bold text-white truncate">Chagua wimbo...</h4>
+                    <p id="playerArtist" class="text-xs text-gray-400 truncate">KimemeHD Audio</p>
+                </div>
+                <div id="playerEq" class="hidden items-end gap-0.5 h-4 px-2">
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                </div>
+            </div>
+
+            <!-- Controls & Progress -->
+            <div class="flex flex-col items-center w-full sm:w-1/3">
+                <div class="flex items-center gap-4 mb-1.5">
+                    <button onclick="prevTrack()" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa-solid fa-backward-step"></i>
+                    </button>
+                    <button id="playPauseBtn" onclick="togglePlayPause()" class="w-9 h-9 rounded-full bg-brand-500 hover:bg-brand-600 text-dark-bg flex items-center justify-center shadow-lg transition-transform active:scale-95">
+                        <i id="playPauseIcon" class="fa-solid fa-play ml-0.5"></i>
+                    </button>
+                    <button onclick="nextTrack()" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 w-full">
+                    <span id="currentTime" class="text-[10px] text-gray-400 w-8 text-right">0:00</span>
+                    <input type="range" id="progressBar" value="0" max="100" oninput="seekTrack(this.value)" class="flex-1 h-1.5 bg-dark-border rounded-lg appearance-none cursor-pointer accent-brand-500">
+                    <span id="totalDuration" class="text-[10px] text-gray-400 w-8">3:42</span>
+                </div>
+            </div>
+
+            <!-- Volume & Download -->
+            <div class="hidden sm:flex items-center justify-end gap-3 w-1/3">
+                <i class="fa-solid fa-volume-high text-gray-400 text-xs"></i>
+                <input type="range" id="volumeBar" value="80" max="100" class="w-20 h-1.5 bg-dark-border rounded-lg appearance-none cursor-pointer accent-brand-500">
+                <button id="playerDownloadBtn" onclick="downloadCurrentSong()" class="ml-2 px-3 py-1.5 rounded-full bg-dark-surface hover:bg-dark-border border border-dark-border text-xs font-semibold text-brand-gold transition-colors">
+                    <i class="fa-solid fa-download mr-1"></i> MP3
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-24 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Database ya Nyimbo za Afrika Mashariki / Bongo Flava
+        const allSongs = [
+            {
+                id: 1,
+                title: "Komasava (Remix)",
+                artist: "Diamond Platnumz ft. Jason Derulo",
+                category: "Bongo Flava",
+                date: "Leo",
+                duration: "3:42",
+                size: "4.8 MB",
+                plays: "2.4M",
+                trending: true,
+                cover: "https://placehold.co/400x400/13131c/10b981?text=Diamond+Komasava"
+            },
+            {
+                id: 2,
+                title: "Single Again",
+                artist: "Harmonize",
+                category: "Bongo Flava",
+                date: "Jana",
+                duration: "3:18",
+                size: "4.2 MB",
+                plays: "1.9M",
+                trending: true,
+                cover: "https://placehold.co/400x400/13131c/f59e0b?text=Harmonize+Single"
+            },
+            {
+                id: 3,
+                title: "Nani",
+                artist: "Zuchu",
+                category: "Bongo Flava",
+                date: "Siku 2 zilizopita",
+                duration: "3:05",
+                size: "3.9 MB",
+                plays: "1.6M",
+                trending: true,
+                cover: "https://placehold.co/400x400/13131c/10b981?text=Zuchu+-+Nani"
+            },
+            {
+                id: 4,
+                title: "Mama Amina (Singeli Remix)",
+                artist: "Dulla Makabila",
+                category: "Singeli",
+                date: "Siku 3 zilizopita",
+                duration: "2:55",
+                size: "3.5 MB",
+                plays: "980K",
+                trending: true,
+                cover: "https://placehold.co/400x400/13131c/f59e0b?text=Dulla+Makabila"
+            },
+            {
+                id: 5,
+                title: "Mahaba",
+                artist: "Alikiba",
+                category: "Bongo Flava",
+                date: "Siku 4 zilizopita",
+                duration: "3:50",
+                size: "5.1 MB",
+                plays: "1.4M",
+                trending: true,
+                cover: "https://placehold.co/400x400/13131c/10b981?text=Alikiba+-+Mahaba"
+            },
+            {
+                id: 6,
+                title: "Mwamba",
+                artist: "Rayvanny",
+                category: "Bongo Flava",
+                date: "Siku 5 zilizopita",
+                duration: "3:22",
+                size: "4.4 MB",
+                plays: "850K",
+                trending: false,
+                cover: "https://placehold.co/400x400/13131c/f59e0b?text=Rayvanny+Mwamba"
+            },
+            {
+                id: 7,
+                title: "Bado Unanipenda",
+                artist: "Mbosso",
+                category: "Bongo Flava",
+                date: "Wiki 1 iliyopita",
+                duration: "3:40",
+                size: "4.6 MB",
+                plays: "760K",
+                trending: false,
+                cover: "https://placehold.co/400x400/13131c/10b981?text=Mbosso+Khan"
+            },
+            {
+                id: 8,
+                title: "Nisamehe Bwana",
+                artist: "Joel Lwaga",
+                category: "Gospel",
+                date: "Wiki 1 iliyopita",
+                duration: "4:15",
+                size: "5.4 MB",
+                plays: "620K",
+                trending: false,
+                cover: "https://placehold.co/400x400/13131c/f59e0b?text=Joel+Lwaga"
+            },
+            {
+                id: 9,
+                title: "Usiku wa Singeli",
+                artist: "Meja Kunta",
+                category: "Singeli",
+                date: "Wiki 2 zilizopita",
+                duration: "3:02",
+                size: "3.7 MB",
+                plays: "510K",
+                trending: false,
+                cover: "https://placehold.co/400x400/13131c/10b981?text=Meja+Kunta"
+            },
+            {
+                id: 10,
+                title: "Hujanileta",
+                artist: "Goodluck Gozbert",
+                category: "Gospel",
+                date: "Wiki 2 zilizopita",
+                duration: "4:08",
+                size: "5.2 MB",
+                plays: "490K",
+                trending: false,
+                cover: "https://placehold.co/400x400/13131c/f59e0b?text=Goodluck+Gozbert"
+            }
+        ];
+
+        // State Variables
+        let currentCategory = 'Zote';
+        let searchQuery = '';
+        let visibleCount = 6;
+        let currentSong = null;
+        let isPlaying = false;
+        let progressInterval = null;
+        let currentProgress = 0;
+
+        // Initial Render
+        window.onload = function() {
+            renderSongs();
+            renderTrending();
+        };
+
+        // Render Main Song Grid
+        function renderSongs() {
+            const grid = document.getElementById('songsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const resultsCount = document.getElementById('resultsCount');
+
+            const filtered = allSongs.filter(song => {
+                const matchCat = currentCategory === 'Zote' || currentCategory === 'Wasanii' || currentCategory === 'Albums' || song.category === currentCategory;
+                const matchSearch = song.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                    song.artist.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    song.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                loadMoreBtn.classList.add('hidden');
+                resultsCount.textContent = 'Hakuna matokeo yaliyopatikana.';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const toShow = filtered.slice(0, visibleCount);
+            resultsCount.textContent = `Inaonyesha nyimbo ${toShow.length} kati ya ${filtered.length}`;
+
+            if (visibleCount >= filtered.length) {
+                loadMoreBtn.classList.add('hidden');
+            } else {
+                loadMoreBtn.classList.remove('hidden');
+            }
+
+            grid.innerHTML = toShow.map(song => `
+                <article class="bg-dark-card rounded-2xl border border-dark-border p-3.5 hover:border-brand-500/50 transition-all group flex flex-col justify-between">
+                    <div class="flex items-start gap-3.5">
+                        <div class="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 border border-dark-border">
+                            <img src="${song.cover}" alt="${song.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <button onclick="playSongById(${song.id})" class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div class="w-9 h-9 rounded-full bg-brand-500 text-dark-bg flex items-center justify-center shadow-lg">
+                                    <i class="fa-solid ${currentSong && currentSong.id === song.id && isPlaying ? 'fa-pause' : 'fa-play'} text-sm"></i>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${song.category === 'Singeli' ? 'bg-brand-gold/15 text-brand-gold' : song.category === 'Gospel' ? 'bg-blue-500/15 text-blue-400' : 'bg-brand-500/15 text-brand-500'}">
+                                    ${song.category}
+                                </span>
+                                <span class="text-[11px] text-gray-500">${song.date}</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white truncate group-hover:text-brand-500 transition-colors cursor-pointer" onclick="playSongById(${song.id})">
+                                ${song.title}
+                            </h3>
+                            <p class="text-xs text-gray-400 truncate mt-0.5">${song.artist}</p>
+                            <div class="flex items-center gap-3 text-[11px] text-gray-500 mt-1.5">
+                                <span><i class="fa-solid fa-clock mr-1"></i>${song.duration}</span>
+                                <span><i class="fa-solid fa-headphones mr-1"></i>${song.plays}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Action Buttons -->
+                    <div class="flex items-center gap-2 mt-4 pt-3 border-t border-dark-border/60">
+                        <button onclick="playSongById(${song.id})" class="flex-1 py-2 px-3 rounded-xl bg-dark-surface hover:bg-dark-border text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                            <i class="fa-solid ${currentSong && currentSong.id === song.id && isPlaying ? 'fa-pause text-brand-500' : 'fa-play text-brand-500'}"></i>
+                            <span>${currentSong && currentSong.id === song.id && isPlaying ? 'Inacheza' : 'Sikiliza'}</span>
+                        </button>
+                        <button onclick="downloadSong('${song.title.replace(/'/g, "\\'")}', '${song.artist.replace(/'/g, "\\'")}')" class="flex-1 py-2 px-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-dark-bg text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Pakua MP3</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Render Trending Sidebar
+        function renderTrending() {
+            const list = document.getElementById('trendingList');
+            const trendingSongs = allSongs.filter(s => s.trending).slice(0, 5);
+
+            list.innerHTML = trendingSongs.map((song, idx) => `
+                <div onclick="playSongById(${song.id})" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-dark-surface cursor-pointer transition-colors group">
+                    <span class="text-lg font-extrabold w-6 text-center ${idx === 0 ? 'text-brand-gold' : 'text-gray-500'}">${idx + 1}</span>
+                    <img src="${song.cover}" alt="${song.title}" class="w-11 h-11 rounded-lg object-cover border border-dark-border">
+                    <div class="min-w-0 flex-1">
+                        <h4 class="text-sm font-bold text-white truncate group-hover:text-brand-500 transition-colors">${song.title}</h4>
+                        <p class="text-xs text-gray-400 truncate">${song.artist}</p>
+                    </div>
+                    <button class="w-8 h-8 rounded-full bg-dark-bg border border-dark-border flex items-center justify-center text-brand-500 group-hover:bg-brand-500 group-hover:text-dark-bg transition-colors">
+                        <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Category Filtering
+        function filterCategory(category) {
+            currentCategory = category;
+            visibleCount = 6;
+            
+            document.getElementById('sectionTitle').innerHTML = `
+                <span class="w-1.5 h-6 bg-brand-500 rounded-full inline-block"></span>
+                ${category === 'Zote' ? 'Nyimbo Mpya Zilizopakiwa' : category}
+            `;
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === category) {
+                    btn.className = 'cat-btn active whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold transition-all bg-brand-500 text-dark-bg';
+                } else {
+                    btn.className = 'cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all bg-dark-surface text-gray-300 hover:text-white hover:bg-dark-border';
+                }
+            });
+
+            renderSongs();
+        }
+
+        // Live Search Handler
+        function handleSearch(val) {
+            searchQuery = val.trim();
+            document.getElementById('searchInputDesktop').value = val;
+            document.getElementById('searchInputMobile').value = val;
+            renderSongs();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('searchInputDesktop').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            filterCategory('Zote');
+        }
+
+        function toggleMobileSearch() {
+            const box = document.getElementById('mobileSearchBox');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('searchInputMobile').focus();
+            }
+        }
+
+        function loadMoreSongs() {
+            visibleCount += 4;
+            renderSongs();
+        }
+
+        // Simulated Audio Player Functions
+        function playSongById(id) {
+            const song = allSongs.find(s => s.id === id);
+            if (!song) return;
+
+            if (currentSong && currentSong.id === id) {
+                togglePlayPause();
+                return;
+            }
+
+            currentSong = song;
+            isPlaying = true;
+            currentProgress = 0;
+
+            document.getElementById('audioPlayerBar').classList.remove('translate-y-full');
+            document.getElementById('playerCover').src = song.cover;
+            document.getElementById('playerTitle').textContent = song.title;
+            document.getElementById('playerArtist').textContent = song.artist;
+            document.getElementById('totalDuration').textContent = song.duration;
+
+            updatePlayerUI();
+            startProgressSimulation();
+            renderSongs();
+            showToast(`Unasikiliza: ${song.title} - ${song.artist}`, 'success');
+        }
+
+        function togglePlayPause() {
+            if (!currentSong) return;
+            isPlaying = !isPlaying;
+            updatePlayerUI();
+            if (isPlaying) {
+                startProgressSimulation();
+            } else {
+                clearInterval(progressInterval);
+            }
+            renderSongs();
+        }
+
+        function updatePlayerUI() {
+            const icon = document.getElementById('playPauseIcon');
+            const eq = document.getElementById('playerEq');
+            if (isPlaying) {
+                icon.className = 'fa-solid fa-pause';
+                eq.classList.remove('hidden');
+                eq.classList.add('flex');
+            } else {
+                icon.className = 'fa-solid fa-play ml-0.5';
+                eq.classList.add('hidden');
+                eq.classList.remove('flex');
+            }
+        }
+
+        function startProgressSimulation() {
+            clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                if (!isPlaying) return;
+                currentProgress += 1;
+                if (currentProgress >= 100) {
+                    currentProgress = 0;
+                    nextTrack();
+                    return;
+                }
+                document.getElementById('progressBar').value = currentProgress;
+                const mins = Math.floor((currentProgress * 2.2) / 60);
+                const secs = Math.floor((currentProgress * 2.2) % 60);
+                document.getElementById('currentTime').textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }, 1000);
+        }
+
+        function seekTrack(val) {
+            currentProgress = parseInt(val);
+            const mins = Math.floor((currentProgress * 2.2) / 60);
+            const secs = Math.floor((currentProgress * 2.2) % 60);
+            document.getElementById('currentTime').textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function nextTrack() {
+            if (!currentSong) return;
+            const idx = allSongs.findIndex(s => s.id === currentSong.id);
+            const nextIdx = (idx + 1) % allSongs.length;
+            playSongById(allSongs[nextIdx].id);
+        }
+
+        function prevTrack() {
+            if (!currentSong) return;
+            const idx = allSongs.findIndex(s => s.id === currentSong.id);
+            const prevIdx = (idx - 1 + allSongs.length) % allSongs.length;
+            playSongById(allSongs[prevIdx].id);
+        }
+
+        // Simulated MP3 Download Feedback
+        function downloadSong(title, artist) {
+            showToast(`Upakuaji umeanza: ${artist} - ${title}.mp3`, 'download');
+        }
+
+        function downloadCurrentSong() {
+            if (currentSong) {
+                downloadSong(currentSong.title, currentSong.artist);
+            }
+        }
+
+        // Custom Toast Notification System
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            let icon = 'fa-circle-info text-brand-500';
+            if (type === 'success') icon = 'fa-circle-check text-brand-500';
+            if (type === 'download') icon = 'fa-cloud-arrow-down text-brand-gold animate-bounce';
+
+            toast.className = 'bg-dark-card border border-dark-border text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium pointer-events-auto transition-all duration-300 transform translate-x-full opacity-0';
+            toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
 </body>
 </html>
+```
